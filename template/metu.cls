@@ -843,13 +843,13 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 
 
 \def\showoz{
-\addcontentsline{toc}{leads}{\protect\numberline {}\"OZ}
 \@restonecolfalse
 \if@twocolumn
     \@restonecoltrue\onecolumn
  \fi
 \prechapter*{\"{O}Z}
 \selectlanguage{turkish}
+\addcontentsline{toc}{leads}{\protect\numberline {}\"OZ}
 \@mkboth {\"{O}Z}{\"{O}Z} \vskip 1cm
 \begin{center}\bf \singlespacing \MakeUppercase{\expandafter{\@ttitle}} \\ \vskip 1.0\baselineskip \vskip 1.5cm
 \normalfont \expandafter\expandafter\expandafter\inv@uthor\expandafter{\@author} \\[0.2cm]
@@ -884,13 +884,13 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \def\showabstract{
 \setlength{\parindent}{0em}
 \setlength{\parskip}{10pt}
-\addcontentsline{toc}{leads}{\protect\numberline {}ABSTRACT}
 \@restonecolfalse
 \if@twocolumn
     \@restonecoltrue\onecolumn
  \fi
  \prechapter*{ABSTRACT}\@mkboth {ABSTRACT}{ABSTRACT} \vskip 1cm
 \selectlanguage{english}
+\addcontentsline{toc}{leads}{\protect\numberline {}ABSTRACT}
  \begin{center}\bf \uppercase\expandafter{\@title} \\ \vskip 1.0\baselineskip \vskip 1.5cm
  \normalfont \expandafter\expandafter\expandafter\inv@uthor\expandafter{\@author} \\[0.2cm]
  \begin{tabular}{c}
