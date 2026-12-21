@@ -1198,6 +1198,7 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \pagenumbering{arabic} \onecolumn
 
 \textheight=23.5cm
+\raggedbottom  % FBE format check: don't stretch heading skips to fill short pages
 
 \uccode`@=`I \lccode`@="10
 
