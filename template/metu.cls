@@ -455,12 +455,35 @@ original to this work.}
 %     \renewcommand{\@chapapp}{\appendixname}
 %     \def\thechapter{\Alph{chapter}}
 % }
+% FBE format check: appendices follow the FBE example. The first appendix page is headed ``APPENDICES''
+% (centered, like other headings); each appendix is then titled ``A. TITLE'' (left aligned, bold), and the
+% TOC entry is ``A. TITLE''.
+\newif\if@inappendix \@inappendixfalse
+\newif\if@firstappendix \@firstappendixfalse
+\def\@chapnumsuffix{}  % Added after the chapter number in the TOC; ``.'' for appendices
+\RequirePackage{etoolbox}
+\patchcmd{\@chapter}{\numberline{\thechapter}}{\numberline{\thechapter\@chapnumsuffix}}{}{\@latex@error{Could not patch \string\@chapter\space for appendix TOC entries}\@ehd}
 \def\appendix{\par
  \setcounter{chapter}{0}
  \setcounter{section}{0}
  \addtocontents{toc}{\protect\numberline {}\uppercase{APPENDICES}}
+ \@inappendixtrue \@firstappendixtrue
+ \def\@chapnumsuffix{.}
  \def\@chapapp{\vskip1mm APPENDIX}
  \def\thechapter{\Alph{chapter}}}
+\def\@makeappendixhead#1{%
+	\vspace*{0.2cm}{\parskip \z@ \topsep \z@
+	\partopsep \z@ \parsep \z@ \itemsep \z@
+	\if@firstappendix
+		\begin{center}
+		\large\bf APPENDICES
+		\end{center}
+		\par
+		\vskip 1.0cm
+		\global\@firstappendixfalse
+	\fi
+	\noindent{\large\bf \thechapter.\ \ #1}\par
+	\nobreak \vskip 1.0cm}}
 
 \def\listoffigures{\oneandhalfspacing
 \@restonecolfalse\if@twocolumn\@restonecoltrue\onecolumn
@@ -1165,7 +1188,7 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \def\isodate{\number\day.\number\month.\number\year}
 
 \let\orighead\@makechapterhead
-\renewcommand*{\@makechapterhead}[1]{\orighead{\MakeUppercase{#1}}}
+\renewcommand*{\@makechapterhead}[1]{\if@inappendix\@makeappendixhead{\MakeUppercase{#1}}\else\orighead{\MakeUppercase{#1}}\fi}
 
 
 \@addtoreset{equation}{chapter}
