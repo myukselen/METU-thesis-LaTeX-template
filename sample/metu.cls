@@ -244,7 +244,7 @@ elde edildiğini ve sunulduğunu teyit ederim. Ayrıca kuralların ve prensipler
 metinde orjinal olmayan tüm materyal alıntı olarak belirtilmiş ve gerekli referanslar verilmiştir.}
 \def\@plagirismnametext{Ad, Soyad}
 \def\@plagirismsignaturetext{İmza}
-\def\@chapapp{\vskip4mm BÖLÜM}
+\def\@chapapp{BÖLÜM}
 
 \else
 %%% ENGLISH Text Templates
@@ -281,7 +281,7 @@ these rules and conduct, I have fully cited and referenced all material and resu
 original to this work.}
 \def\@plagirismnametext{Name, Surname}
 \def\@plagirismsignaturetext{Signature}
-\def\@chapapp{\vskip1mm CHAPTER}
+\def\@chapapp{CHAPTER}
 \fi
 
 % Font naming
@@ -469,10 +469,10 @@ original to this work.}
  \addtocontents{toc}{\protect\numberline {}\uppercase{APPENDICES}}
  \@inappendixtrue \@firstappendixtrue
  \def\@chapnumsuffix{.}
- \def\@chapapp{\vskip1mm APPENDIX}
+ \def\@chapapp{APPENDIX}
  \def\thechapter{\Alph{chapter}}}
 \def\@makeappendixhead#1{%
-	\vspace*{0.2cm}{\parskip \z@ \topsep \z@
+	\vspace*{\@headtopskip}\nointerlineskip{\parskip \z@ \topsep \z@
 	\partopsep \z@ \parsep \z@ \itemsep \z@
 	\if@firstappendix
 		\begin{center}
@@ -487,7 +487,7 @@ original to this work.}
 
 \def\listoffigures{\oneandhalfspacing
 \@restonecolfalse\if@twocolumn\@restonecoltrue\onecolumn
- \fi\prechapter*{\vskip-2mm \@lof\@mkboth
+ \fi\prechapter*{\@lof\@mkboth
  {\@lof}{\@lof}}
 \addcontentsline{toc}{leads}{\protect\numberline {}\@lof}
 %\addtocontents{toc}{\protect{CHAPTERS}}
@@ -497,7 +497,7 @@ original to this work.}
 
 \def\listoftables{\oneandhalfspacing
 \@restonecolfalse\if@twocolumn\@restonecoltrue\onecolumn
- \fi\prechapter*{\vskip-2mm \@lot\@mkboth
+ \fi\prechapter*{\@lot\@mkboth
  {\@lot}{\@lot}}
 \addcontentsline{toc}{leads}{\protect\numberline {}\@lot}
 \@starttoc{lot}\if@restonecol
@@ -507,7 +507,7 @@ original to this work.}
 \def\theglossary#1{\def\he@dgl@{\oneandhalfspacing
 \@restonecoltrue \if@twocolumn\@restonecolfalse
  \fi\columnseprule \z@ \columnsep 35pt
- \prechapter*{\vskip -2mm \uppercase\expandafter{\@symb@l}%
+ \prechapter*{\uppercase\expandafter{\@symb@l}%
 \@mkboth{\uppercase{\@symb@l}}{\uppercase{\@symb@l}}}%
 \parindent \z@ \parskip \z@ plus .3pt\relax }%
  \def\symb@l[##1]{\def\@symb@l{##1}\he@dgl@}%
@@ -544,7 +544,7 @@ original to this work.}
 \def\@themybib[#1]#2{\def\@symb@l{#1} \ifx\@symb@l\empty
  \def\@symb@l{REFERENCES} \fi
  \oneandhalfspacing \@restonecolfalse\if@twocolumn\@restonecoltrue\onecolumn\fi
- \chapter*{\vskip-3mm \uppercase\expandafter{\@symb@l}
+ \chapter*{\uppercase\expandafter{\@symb@l}
  \@mkboth{\uppercase{\@symb@l}}{\uppercase{\@symb@l}}}
   \addcontentsline{toc}{leads}{\protect\numberline {}\uppercase{REFERENCES}}
  \list{[\arabic{enumi}]}{\settowidth\labelwidth{[#2]}\leftmargin\labelwidth
@@ -848,7 +848,7 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \if@twocolumn
     \@restonecoltrue\onecolumn
  \fi
-\prechapter*{\vskip-3mm \"{O}Z}
+\prechapter*{\"{O}Z}
 \selectlanguage{turkish}
 \@mkboth {\"{O}Z}{\"{O}Z} \vskip 1cm
 \begin{center}\bf \singlespacing \MakeUppercase{\expandafter{\@ttitle}} \\ \vskip 1.0\baselineskip \vskip 1.5cm
@@ -889,7 +889,7 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \if@twocolumn
     \@restonecoltrue\onecolumn
  \fi
- \prechapter*{\vskip1mm ABSTRACT}\@mkboth {ABSTRACT}{ABSTRACT} \vskip 1cm
+ \prechapter*{ABSTRACT}\@mkboth {ABSTRACT}{ABSTRACT} \vskip 1cm
 \selectlanguage{english}
  \begin{center}\bf \uppercase\expandafter{\@title} \\ \vskip 1.0\baselineskip \vskip 1.5cm
  \normalfont \expandafter\expandafter\expandafter\inv@uthor\expandafter{\@author} \\[0.2cm]
@@ -987,7 +987,7 @@ to\hsize{\hfil\box\@tempboxa\hfil}
     \@restonecoltrue\onecolumn
 \fi
 \vskip6.5mm
-\prechapter*{\vskip-2.1mm ACKNOWLEDGMENTS} 
+\prechapter*{ACKNOWLEDGMENTS} 
 \@mkboth{ACKNOWLEDGMENTS}{ACKNOWLEDGMENTS}
 \addcontentsline{toc}{leads}{\protect\numberline{}ACKNOWLEDGMENTS}
 \ifd@uble\doublespacing\else\ifs@ngle\singlespacing\else\oneandhalfspacing\fi\fi
@@ -1109,11 +1109,11 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 \@restonecolfalse\if@twocolumn\@restonecoltrue\onecolumn
  \fi
  \ifturkish
- \prechapter*{\vskip-1mm ALGORİTMALAR LİSTESİ\@mkboth
+ \prechapter*{ALGORİTMALAR LİSTESİ\@mkboth
  {ALGORİTMALAR LİSTESİ}{ALGORİTMALAR LİSTESİ}}
 \addcontentsline{toc}{leads}{\protect\numberline {}ALGORİTMALAR LİSTESİ}
 \else
- \prechapter*{\vskip-1mm LIST OF ALGORITHMS\@mkboth
+ \prechapter*{LIST OF ALGORITHMS\@mkboth
  {LIST OF ALGORITHMS}{LIST OF ALGORITHMS}}
 \addcontentsline{toc}{leads}{\protect\numberline {}LIST OF ALGORITHMS}
 \fi
@@ -1187,6 +1187,12 @@ to\hsize{\hfil\box\@tempboxa\hfil}
 
 \def\isodate{\number\day.\number\month.\number\year}
 
+% FBE: all headings (CHAPTER n, unnumbered ones such as REFERENCES, CURRICULUM VITAE, the lists, and APPENDICES)
+% start 3.5 cm from the top of the page. \nointerlineskip makes the first line's position independent of the
+% current \baselineskip (which differs between front matter and body), so no per-heading \vskip nudges are needed.
+\newcommand{\@headtopskip}{0.745cm}
+\patchcmd{\@makechapterhead}{\vspace*{0.2cm}}{\vspace*{\@headtopskip}\nointerlineskip}{}{\@latex@error{Could not patch \string\@makechapterhead}\@ehd}
+\patchcmd{\@makeschapterhead}{\vspace*{0.6cm}}{\vspace*{\@headtopskip}\nointerlineskip}{}{\@latex@error{Could not patch \string\@makeschapterhead}\@ehd}
 \let\orighead\@makechapterhead
 \renewcommand*{\@makechapterhead}[1]{\if@inappendix\@makeappendixhead{\MakeUppercase{#1}}\else\orighead{\MakeUppercase{#1}}\fi}
 
