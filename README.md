@@ -25,6 +25,17 @@ The template have lots of inline documentation.
 Changes
 -------
 
+- Format fixes following an FBE draft format check (headings, appendices); all in `metu.cls`:
+  - All headings (CHAPTER n, REFERENCES, APPENDICES, CURRICULUM VITAE, the lists, ABSTRACT, ÖZ, ...) now start at the same
+    height, 3.5 cm from the top of the page, set by one constant (`\@headtopskip`). Previously each heading carried its own
+    hand-tuned `\vskip`, and headings without one (CURRICULUM VITAE, user-written lists) sat up to 8 pt too low.
+  - Appendices follow the FBE example: after `\appendix`, the first appendix page is headed APPENDICES, each appendix is
+    titled `A. TITLE` (also in the table of contents). Further appendices are further `\chapter` commands.
+  - `\raggedbottom`: pages are no longer stretched to full height, which used to leave large gaps after subsection headings.
+  - The Öz and Abstract table-of-contents entries are written after the heading (as in the FBE v5 template), so their PDF links
+    point to the right page.
+  - `thesis.tex` now documents how to write appendices.
+
 
 
 Credits

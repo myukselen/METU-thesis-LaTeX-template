@@ -256,7 +256,16 @@
 % You can use full name of authors, however most likely some of the Bibtex entries you will find, will use abbreviated first names
 % If you don't want to correct each of them by hand, you can use abbreviated style for all of the references
 \bibliographystyle{abbrv}
+% APPENDICES: \appendix switches chapter numbering to letters and adds an APPENDICES line to the table of contents.
+% Each appendix is then an ordinary \chapter. The first appendix page is headed APPENDICES (centered, like the
+% other headings) followed by "A. TITLE" (bold, left aligned) as in the FBE thesis example, and the TOC entry is
+% "A. TITLE" under APPENDICES. Further appendices are further \chapter commands, each starting on a new right-hand
+% page ("B. TITLE", ...). Use \chapter, not \section (a \section would belong to the previous appendix).
+% Figure, table and equation numbers carry the letter (A.1, B.1, ...).
+% If you have no appendix, remove the \appendix line and the appendix chapters.
 \appendix
+% \chapter{Appendix Title}
+% Appendix text.
 %
 % If you are a Ph.D. Student you need to insert a CV at the end of you thesis
 % Check vita.tex for a simple CV template in Latex
